@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Style Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: #fff;
+            color: #1d1d1f;
+            overflow-x: hidden;
+            padding-top: 44px;
+        }
+        /* 导航栏 - 苹果风格固定顶部+毛玻璃 */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 44px;
+            background-color: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-size: 14px;
+            opacity: 0.75;
+            transition: opacity 0.2s ease;
+        }
+        .nav a:hover {
+            opacity: 1;
+        }
+        /* 产品展示区 - 苹果大图+极简文案 */
+        .product-section {
+            width: 100%;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: #f5f5f7;
+            margin-bottom: 12px;
+        }
+        .product-title {
+            font-size: 56px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .product-subtitle {
+            font-size: 28px;
+            color: #86868b;
+            margin-bottom: 24px;
+        }
+        .product-links {
+            display: flex;
+            gap: 32px;
+            font-size: 20px;
+        }
+        .product-links a {
+            color: #06c;
+            text-decoration: none;
+        }
+        .product-links a:hover {
+            text-decoration: underline;
+        }
+        /* 特性区 - 双列布局 */
+        .features-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 0 12px;
+        }
+        .feature-card {
+            height: 600px;
+            background: #f5f5f7;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-title {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+        .feature-desc {
+            font-size: 18px;
+            color: #86868b;
+        }
+        /* 底部 - 苹果风格版权信息 */
+        .footer {
+            margin-top: 40px;
+            padding: 40px 20px;
+            background: #f5f5f7;
+            font-size: 12px;
+            color: #86868b;
+            text-align: center;
+        }
+        /* 响应式适配 - 手机端 */
+        @media (max-width: 768px) {
+            .product-title {
+                font-size: 32px;
+            }
+            .product-subtitle {
+                font-size: 18px;
+            }
+            .features-section {
+                grid-template-columns: 1fr;
+            }
+            .feature-card {
+                height: 400px;
+            }
+            .feature-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <ul>
+            <li><a href="#">Store</a></li>
+            <li><a href="#">Mac</a></li>
+            <li><a href="#">iPad</a></li>
+            <li><a href="#">iPhone</a></li>
+            <li><a href="#">Watch</a></li>
+            <li><a href="#">AirPods</a></li>
+            <li><a href="#">Support</a></li>
+        </ul>
+    </nav>
+
+    <!-- 产品主展示区 -->
+    <section class="product-section">
+        <h1 class="product-title">iPhone 16 Pro</h1>
+        <p class="product-subtitle">Pro. Beyond.</p>
+        <div class="product-links">
+            <a href="#">了解更多 ></a>
+            <a href="#">立即购买 ></a>
+        </div>
+    </section>
+
+    <!-- 特性展示区 -->
+    <section class="features-section">
+        <div class="feature-card">
+            <h2 class="feature-title">A18 Pro</h2>
+            <p class="feature-desc">首款 3 纳米芯片，性能与能效双突破</p>
+        </div>
+        <div class="feature-card">
+            <h2 class="feature-title">钛金属机身</h2>
+            <p class="feature-desc">轻盈坚固，尽显高端质感</p>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <p>© 2025 Apple Inc. 保留所有权利。</p>
+    </footer>
+</body>
+</html>
